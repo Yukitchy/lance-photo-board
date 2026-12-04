@@ -30,7 +30,7 @@ h=['''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="vie
 *{box-sizing:border-box}body{margin:0;background:#F1EFEA;color:#121212;font:15px/1.6 "Noto Sans JP",-apple-system,sans-serif}
 main{max-width:1180px;margin:0 auto;padding:18px 14px 70px}h1{font-size:25px;margin:8px 0 4px;line-height:1.3}
 .lead{color:#5D5A54;margin:0 0 14px}.st{background:#121212;color:#fff;padding:9px 13px;font-weight:700;margin:14px 0}
-.dir{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:0 0 6px}
+.dir{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px;margin:0 0 6px}
 .dir div{background:#fff;border:3px solid #121212;padding:8px 11px;font-size:13.5px}.dir b{display:block;font-size:15px}.dir .n{color:#D9342B}
 .mx{overflow-x:auto;-webkit-overflow-scrolling:touch;border:3px solid #121212;background:#fff}
 table{border-collapse:collapse;min-width:980px;width:100%}th,td{border:1px solid #d8d4ca;padding:4px;vertical-align:top}
@@ -57,5 +57,5 @@ for n,t,d in CASES:
     h.append(f'<section class="case" id="c{n}"><h2><i>案{n}</i>{e(t)}</h2><p>{e(d)}</p><div class="hero"><img src="img/c{n}/H1.jpg" alt=""><img src="img/c{n}/H2.jpg" alt=""><img src="img/c{n}/H3.jpg" alt=""></div><div class="g">')
     for s,lab,nm in SL[3:]: h.append(f'<figure><img loading="lazy" src="img/c{n}/{s}.jpg" alt=""><figcaption>{e(lab)} {e(nm)}</figcaption></figure>')
     h.append(f'</div><details><summary>写真クレジット</summary>{cr(n)}</details></section>')
-h.append('<p class="lead">注：Maisen は Commons に青山本店の写真が無いため、案1と同じ「まい泉 東京大丸店」撮影の料理写真を使っています（案2と案4は同じ1枚）。Uobei は渋谷道玄坂店で撮られた写真です。猫カフェは店の公式サイトの写真です。</p></main></body></html>')
+h.append('<p class="lead">注：Maisen は Commons に青山本店の写真が無いため、案1と同じ「まい泉 東京大丸店」撮影の料理写真を使っています（案2と案4、案3と案5は同じ写真を使っています）。Uobei は渋谷道玄坂店で撮られた写真です。猫カフェは店の公式サイトの写真です。</p></main></body></html>')
 open('index.html','w').write('\n'.join(h))
